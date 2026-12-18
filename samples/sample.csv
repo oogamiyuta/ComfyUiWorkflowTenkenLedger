@@ -1,0 +1,4 @@
+ワークフロー名,判定,必要モデル(;区切り),必要ノード(;区切り),不足モデル,不足ノード,点検日,メモ
+portrait-basic,不足なし,model-a.safetensors;vae-a.safetensors,CheckpointLoaderSimple;KSampler;VAEDecode,,,2026-12-10,基本構成
+anime-upscale,モデル不足,model-b.safetensors;upscale-x4.pth,CheckpointLoaderSimple;UpscaleModelLoader,upscale-x4.pth,,2026-12-11,アップスケール用が未導入
+controlnet-pose,ノード不足,model-a.safetensors;control-pose.safetensors,CheckpointLoaderSimple;ControlNetLoader;PoseEstimator,,PoseEstimator,2026-12-12,カスタムノード未導入
