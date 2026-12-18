@@ -56,10 +56,10 @@ Namespace ComfyUiWorkflowTenkenLedger.UI
             Dim y = 8
             For Each f In Spec.Fields
                 Dim lbl As New Label With {.Text = f.Label, .Left = 8, .Top = y, .Width = 300}
-                left.Controls.Add(lbl) : y += 24
+                left.Controls.Add(lbl) : y += 20
                 Dim ctl As Control
                 If f.Kind = "combo" Then
-                    Dim cb As New ComboBox With {.Left = 8, .Top = y, .Width = 300, .DropDownStyle = ComboBoxStyle.DropDownList}
+                    Dim cb As New ComboBox With {.Left = 8, .Top = y, .Width = 300, .DropDownStyle = ComboBoxStyle.DropDown}
                     cb.Items.AddRange(f.Options)
                     If f.Options.Length > 0 Then cb.SelectedIndex = 0 : cb.Text = f.Options(0)
                     ctl = cb
@@ -67,17 +67,17 @@ Namespace ComfyUiWorkflowTenkenLedger.UI
                     ctl = New TextBox With {.Left = 8, .Top = y, .Width = 300}
                 End If
                 inputs(f.Key) = ctl
-                left.Controls.Add(ctl) : y += 34
+                left.Controls.Add(ctl) : y += 30
             Next
             If Spec.HasInventoryPanel Then
                 Dim lblM As New Label With {.Text = "手持ちモデル(1行に1ファイル名)", .Left = 8, .Top = y, .Width = 300}
                 left.Controls.Add(lblM) : y += 24
-                InventoryModelsBox = New TextBox With {.Left = 8, .Top = y, .Width = 300, .Height = 64, .Multiline = True, .ScrollBars = ScrollBars.Vertical}
-                left.Controls.Add(InventoryModelsBox) : y += 70
+                InventoryModelsBox = New TextBox With {.Left = 8, .Top = y, .Width = 300, .Height = 52, .Multiline = True, .ScrollBars = ScrollBars.Vertical}
+                left.Controls.Add(InventoryModelsBox) : y += 58
                 Dim lblN As New Label With {.Text = "導入済みノード(1行に1種別)", .Left = 8, .Top = y, .Width = 300}
                 left.Controls.Add(lblN) : y += 24
-                InventoryNodesBox = New TextBox With {.Left = 8, .Top = y, .Width = 300, .Height = 64, .Multiline = True, .ScrollBars = ScrollBars.Vertical}
-                left.Controls.Add(InventoryNodesBox) : y += 70
+                InventoryNodesBox = New TextBox With {.Left = 8, .Top = y, .Width = 300, .Height = 52, .Multiline = True, .ScrollBars = ScrollBars.Vertical}
+                left.Controls.Add(InventoryNodesBox) : y += 58
                 Dim checkBtn As New Button With {.Text = "ワークフローJSONを点検して追加", .Left = 8, .Top = y, .Width = 300, .Height = 36}
                 AddHandler checkBtn.Click, AddressOf OnCheckWorkflow
                 left.Controls.Add(checkBtn) : y += 44
@@ -110,10 +110,10 @@ Namespace ComfyUiWorkflowTenkenLedger.UI
                     Case "date" : grid.Columns(colIdx).Width = 95
                     Case "number" : grid.Columns(colIdx).Width = 85
                     Case "combo" : grid.Columns(colIdx).Width = 105
-                    Case Else : grid.Columns(colIdx).Width = 150
+                    Case Else : grid.Columns(colIdx).Width = 115
                 End Select
             Next
-            grid.Columns(0).Width = 170
+            grid.Columns(0).Width = 150
             AddHandler grid.SelectionChanged, AddressOf OnSelectionChanged
             right.Controls.Add(grid, 0, 1)
 
