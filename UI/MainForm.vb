@@ -107,13 +107,13 @@ Namespace ComfyUiWorkflowTenkenLedger.UI
             For Each f In Spec.Fields
                 Dim colIdx = grid.Columns.Add(f.Key, f.Label)
                 Select Case f.Kind
-                    Case "date" : grid.Columns(colIdx).Width = 95
-                    Case "number" : grid.Columns(colIdx).Width = 85
-                    Case "combo" : grid.Columns(colIdx).Width = 105
-                    Case Else : grid.Columns(colIdx).Width = 115
+                    Case "date" : grid.Columns(colIdx).Width = 90
+                    Case "number" : grid.Columns(colIdx).Width = 72
+                    Case "combo" : grid.Columns(colIdx).Width = 92
+                    Case Else : grid.Columns(colIdx).Width = 100
                 End Select
             Next
-            grid.Columns(0).Width = 150
+            grid.Columns(0).Width = 140
             AddHandler grid.SelectionChanged, AddressOf OnSelectionChanged
             right.Controls.Add(grid, 0, 1)
 
