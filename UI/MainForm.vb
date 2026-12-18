@@ -30,7 +30,7 @@ Namespace ComfyUiWorkflowTenkenLedger.UI
 
         Public Sub New()
             Text = Spec.Title & If(IsPro, "(有料版)", "(無料版)")
-            Width = 1180 : Height = 760
+            Width = 1280 : Height = 860
             StartPosition = FormStartPosition.CenterScreen
             Font = New Font("Yu Gothic UI", 10)
             BuildLayout()
@@ -44,7 +44,7 @@ Namespace ComfyUiWorkflowTenkenLedger.UI
             root.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100))
             root.RowStyles.Add(New RowStyle(SizeType.Absolute, 44))
             root.RowStyles.Add(New RowStyle(SizeType.Percent, 100))
-            root.RowStyles.Add(New RowStyle(SizeType.Absolute, 64))
+            root.RowStyles.Add(New RowStyle(SizeType.Absolute, 104))
             Controls.Add(root)
 
             summaryLabel = New Label With {.Dock = DockStyle.Fill, .TextAlign = ContentAlignment.MiddleLeft, .Font = New Font("Yu Gothic UI", 11, FontStyle.Bold)}
@@ -61,7 +61,7 @@ Namespace ComfyUiWorkflowTenkenLedger.UI
                 If f.Kind = "combo" Then
                     Dim cb As New ComboBox With {.Left = 8, .Top = y, .Width = 300, .DropDownStyle = ComboBoxStyle.DropDownList}
                     cb.Items.AddRange(f.Options)
-                    If f.Options.Length > 0 Then cb.SelectedIndex = 0
+                    If f.Options.Length > 0 Then cb.SelectedIndex = 0 : cb.Text = f.Options(0)
                     ctl = cb
                 Else
                     ctl = New TextBox With {.Left = 8, .Top = y, .Width = 300}
@@ -103,10 +103,17 @@ Namespace ComfyUiWorkflowTenkenLedger.UI
             right.Controls.Add(filterPanel, 0, 0)
 
             grid = New DataGridView With {.Dock = DockStyle.Fill, .ReadOnly = True, .AllowUserToAddRows = False,
-                .SelectionMode = DataGridViewSelectionMode.FullRowSelect, .MultiSelect = True, .AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill}
+                .SelectionMode = DataGridViewSelectionMode.FullRowSelect, .MultiSelect = True, .AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None}
             For Each f In Spec.Fields
-                grid.Columns.Add(f.Key, f.Label)
+                Dim colIdx = grid.Columns.Add(f.Key, f.Label)
+                Select Case f.Kind
+                    Case "date" : grid.Columns(colIdx).Width = 95
+                    Case "number" : grid.Columns(colIdx).Width = 85
+                    Case "combo" : grid.Columns(colIdx).Width = 105
+                    Case Else : grid.Columns(colIdx).Width = 150
+                End Select
             Next
+            grid.Columns(0).Width = 170
             AddHandler grid.SelectionChanged, AddressOf OnSelectionChanged
             right.Controls.Add(grid, 0, 1)
 
@@ -206,7 +213,7 @@ Namespace ComfyUiWorkflowTenkenLedger.UI
                 If TypeOf ctl Is ComboBox Then
                     Dim cb = DirectCast(ctl, ComboBox)
                     Dim idx = cb.Items.IndexOf(e.GetVal(f.Key))
-                    cb.SelectedIndex = If(idx >= 0, idx, 0)
+                    cb.SelectedIndex = If(idx >= 0, idx, 0) : cb.Text = If(idx >= 0, e.GetVal(f.Key), CStr(cb.Items(0)))
                 Else
                     ctl.Text = e.GetVal(f.Key)
                 End If
